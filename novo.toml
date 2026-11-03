@@ -1,6 +1,6 @@
 [package]
 name        = "libharfbuzz-sys"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "Bindings over libharfbuzz, the HarfBuzz text shaping engine: the blob, the face, the font, the buffer, the shaping call with its features, the glyph information and position arrays, and the string forms of the tags, directions, scripts and languages, one declaration per C entry point."
 license     = "Apache-2.0"
 
@@ -23,7 +23,7 @@ wraps       = "libharfbuzz"
 tags        = ["ffi", "harfbuzz", "shaping", "text", "opentype", "font", "bindings"]
 repository  = "https://github.com/novolang/libharfbuzz-sys"
 maintainers = ["novo-lang"]
-novo        = ">= 0.8.9"
+novo        = ">= 0.23.0"
 
 [docs.pages]
 "README.md" = "The C entry points of libharfbuzz, one novo-lang declaration each"

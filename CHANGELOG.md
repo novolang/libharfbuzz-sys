@@ -5,6 +5,10 @@ is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-03
+
+This release requires novo 0.23.0 or later.
+
 ## 0.1.1 — 2026-09-18
 
 The documentation and comments in plain prose; no declaration changed.
@@ -122,4 +126,3 @@ library.
 
 **`hb_buffer_diff`, `hb_buffer_deserialize_glyphs` and the segment
 property record.** They are left out of the first release.
-
