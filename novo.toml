@@ -1,7 +1,7 @@
 [package]
 name        = "libharfbuzz-sys"
-version     = "0.1.2"
-description = "Bindings over libharfbuzz, the HarfBuzz text shaping engine: the blob, the face, the font, the buffer, the shaping call with its features, the glyph information and position arrays, and the string forms of the tags, directions, scripts and languages, one declaration per C entry point."
+version     = "0.2.0"
+description = "Bindings over libharfbuzz, the HarfBuzz text shaping engine: the blob, the face, the font, the buffer, the shaping call with its features, the glyph information and position arrays, and the buffer flags, the script of a code point, and the string forms of the tags, directions, scripts and languages, one declaration per C entry point."
 license     = "Apache-2.0"
 
 # `experimental` because no program outside this repository has used

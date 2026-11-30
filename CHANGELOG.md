@@ -5,6 +5,22 @@ is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.2.0 — 2026-11-30
+
+Five entry points, for a text layout that shapes runs of a paragraph with HarfBuzz: seventy-two in all.  No declaration changed.
+
+### Added
+
+- `hb_buffer_set_flags` and `hb_buffer_get_flags`: the flags of a buffer, among them the beginning and the end of a paragraph, which select the forms of the first and
+  the last letter of an Arabic run, and whether the default-ignorable code points are kept.
+- `hb_buffer_pre_allocate`: room for a number of items, so that a program that shapes many runs allocates once.
+- `hb_unicode_funcs_get_default` and `hb_unicode_script`: the script of a code point from the library's own Unicode data.
+
+### Notes
+
+- The build of a program that names this package links the HarfBuzz archive that `novo mobile harfbuzz` makes, in place of `-lharfbuzz`, when the archive is installed; on a cross
+  build to Android it is the only way to link the library.  `ui-text-hb-nv` is the first package that names this one.
+
 ## 0.1.2 — 2026-11-03
 
 This release requires novo 0.23.0 or later.

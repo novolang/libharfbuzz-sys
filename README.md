@@ -5,12 +5,12 @@ font, and answers the sequence of glyphs that draws that text and where
 each one goes. It is documented in the
 [HarfBuzz manual](https://harfbuzz.github.io/), and it is the shaper
 behind Firefox, Chrome, Android, LibreOffice and most of the Linux
-desktop. This package declares sixty-seven of that library's entry
+desktop. This package declares seventy-two of that library's entry
 points to novo-lang, one declaration each.
 
 Every function in this package is a declaration of a function in
 HarfBuzz. The package contains no logic of its own, and it does nothing
-without the C library installed. The sixty-seven entry points are the
+without the C library installed. The seventy-two entry points are the
 ones a program needs to load a font, shape a run and read the result.
 The section "What is not included" says what a program still cannot do
 with them alone.
@@ -120,9 +120,9 @@ are asserted.
 
 | Module | Contents |
 | --- | --- |
-| `libharfbuzz` | Every entry point, in seven groups: the version and the enumerations as strings, the blob, the face, the font, the buffer, shaping and serialisation, and the two OpenType layout questions. |
+| `libharfbuzz` | Every entry point, in eight groups: the version and the enumerations as strings, the blob, the face, the font, the buffer, shaping and serialisation, the two OpenType layout questions and the script of a code point. |
 
-The seven groups and their sizes:
+The eight groups and their sizes:
 
 | Group | Entry points | What it does |
 | --- | --- | --- |
@@ -130,9 +130,10 @@ The seven groups and their sizes:
 | The blob | 5 | Wraps bytes, or a file, in a reference-counted block. |
 | The face | 8 | Opens one font in a blob and reports its glyph count, its scale and its tables. |
 | The font | 14 | Scales a face and answers a glyph for a character, its advances, its extents and its name. |
-| The buffer | 20 | Holds the text and its properties, and gives the shaped glyphs back as two arrays. |
+| The buffer | 23 | Holds the text, its properties and its flags, and gives the shaped glyphs back as two arrays. |
 | Shaping | 7 | Shapes a buffer, chooses the features, and writes the result out as text. |
 | OpenType layout | 2 | Asks whether a face has a substitution or a positioning table. |
+| Unicode | 2 | Answers the script of a code point from the library's own data. |
 
 ## How to choose an entry point
 
@@ -290,7 +291,7 @@ metrics out of a font file, which is a different job from shaping.
 
 ## Tests
 
-`tests/libharfbuzz_tests.nv` holds thirteen tests over the sixty-seven
+`tests/libharfbuzz_tests.nv` holds fifteen tests over the seventy-two
 entry points. They call the C library, so `novo test` needs HarfBuzz
 installed and linkable:
 

@@ -378,6 +378,33 @@ pub @ffi(library = "harfbuzz", symbol = "hb_buffer_add_codepoints")
 fn hb_buffer_add_codepoints(buffer: Int, text: Int, text_length: Int, item_offset: Int,
                             item_length: Int) [ffi]
 
+// Set the flags of a buffer.
+//
+// `flags` is the sum of the `hb_buffer_flags_t` values: 1 says the text
+// begins a paragraph (`BOT`), 2 that it ends one (`EOT`), 4 keeps the
+// default-ignorable code points as glyphs instead of removing them
+// (`PRESERVE_DEFAULT_IGNORABLES`), 8 removes them (`REMOVE_DEFAULT_IGNORABLES`),
+// 16 does not insert a dotted circle after a mark that begins a cluster
+// (`DO_NOT_INSERT_DOTTED_CIRCLE`), 32 checks the buffer after each step
+// (`VERIFY`, for debugging), and 64 (`PRODUCE_UNSAFE_TO_CONCAT`) and 128
+// (`PRODUCE_SAFE_TO_INSERT_TATWEEL`) mark the glyphs at which a layout
+// that shapes part of a line again may not join, or may insert a tatweel.
+// The flags stay on the buffer through `hb_buffer_clear_contents`.
+pub @ffi(library = "harfbuzz", symbol = "hb_buffer_set_flags")
+fn hb_buffer_set_flags(buffer: Int, flags: Int) [ffi]
+
+// Get the flags of a buffer, as the sum that `hb_buffer_set_flags` takes.
+pub @ffi(library = "harfbuzz", symbol = "hb_buffer_get_flags")
+fn hb_buffer_get_flags(buffer: Int) -> Int [ffi]
+
+// Make room for a number of items in a buffer.
+//
+// Answers 1 when the buffer holds `size` items without a further
+// allocation, 0 when it could not.  A caller that shapes many runs
+// of one size calls this once, so that no run allocates.
+pub @ffi(library = "harfbuzz", symbol = "hb_buffer_pre_allocate")
+fn hb_buffer_pre_allocate(buffer: Int, size: Int) -> Int [ffi]
+
 // Get how many items a buffer holds.
 //
 // Before shaping this is the number of characters, and after shaping
@@ -557,3 +584,21 @@ fn hb_ot_layout_has_substitution(face: Int) -> Int [ffi]
 // and attaches marks.
 pub @ffi(library = "harfbuzz", symbol = "hb_ot_layout_has_positioning")
 fn hb_ot_layout_has_positioning(face: Int) -> Int [ffi]
+
+// Get the Unicode functions HarfBuzz uses when a buffer names none.
+//
+// The answer is the address of a table the library owns for the life of
+// the process.  It is never released.  The library's own Unicode data
+// answers through it, with no ICU or GLib.
+pub @ffi(library = "harfbuzz", symbol = "hb_unicode_funcs_get_default")
+fn hb_unicode_funcs_get_default() -> Int [ffi]
+
+// Get the script of a code point.
+//
+// `funcs` is what `hb_unicode_funcs_get_default` answers.  The answer is
+// the script as the number that `hb_script_from_string` gives, which is the
+// four-letter code of ISO 15924 read as a big-endian number: 1281455214
+// for "Latn".  Common is "Zyyy", Inherited "Zinh" and an unassigned code
+// point "Zzzz".
+pub @ffi(library = "harfbuzz", symbol = "hb_unicode_script")
+fn hb_unicode_script(funcs: Int, unicode: Int) -> Int [ffi]

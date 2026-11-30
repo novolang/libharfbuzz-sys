@@ -451,3 +451,32 @@ fn test_a_face_is_asked_which_layout_tables_it_has() [io, ffi]
     libharfbuzz.hb_face_destroy(face)
     libharfbuzz.hb_blob_destroy(blob)
     ptr.free(font_bytes)
+
+@test
+fn test_a_buffer_keeps_its_flags_and_makes_room() [io, ffi]
+    test.case("hb_buffer_set_flags, hb_buffer_get_flags, hb_buffer_pre_allocate")
+    let buffer = libharfbuzz.hb_buffer_create()
+    test.assert(libharfbuzz.hb_buffer_get_flags(buffer) == 0)
+    // The beginning and the end of a paragraph.
+    libharfbuzz.hb_buffer_set_flags(buffer, 3)
+    test.assert(libharfbuzz.hb_buffer_get_flags(buffer) == 3)
+    // The flags stay when the contents go.
+    libharfbuzz.hb_buffer_add_utf8(buffer, "ab", -1, 0, -1)
+    libharfbuzz.hb_buffer_clear_contents(buffer)
+    test.assert(libharfbuzz.hb_buffer_get_flags(buffer) == 3)
+    test.assert(libharfbuzz.hb_buffer_pre_allocate(buffer, 64) == 1)
+    test.assert(libharfbuzz.hb_buffer_get_length(buffer) == 0)
+    libharfbuzz.hb_buffer_destroy(buffer)
+
+@test
+fn test_the_library_answers_the_script_of_a_code_point() [io, ffi]
+    test.case("hb_unicode_funcs_get_default, hb_unicode_script")
+    let funcs = libharfbuzz.hb_unicode_funcs_get_default()
+    test.assert(funcs != 0)
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x61) == libharfbuzz.hb_script_from_string("Latn", -1))
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x645) == libharfbuzz.hb_script_from_string("Arab", -1))
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x928) == libharfbuzz.hb_script_from_string("Deva", -1))
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x5D0) == libharfbuzz.hb_script_from_string("Hebr", -1))
+    // A digit is Common and an accent is Inherited.
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x31) == libharfbuzz.hb_script_from_string("Zyyy", -1))
+    test.assert(libharfbuzz.hb_unicode_script(funcs, 0x301) == libharfbuzz.hb_script_from_string("Zinh", -1))
